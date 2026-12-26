@@ -40,6 +40,11 @@ camunda-8-ai-agent-lab/
 - **Environment:** Camunda 8.10.13 Self-Managed, Docker Compose (`docker-compose-full.yaml`), ARM Linux (Debian 12), Ollama (`qwen2.5:3b`).
 - **Status:** Personal hands-on learning lab for architecture and delivery exploration — not a production hardened setup (production requires Kubernetes/Helm, managed identity/secrets, CI/CD versioned deployments, monitoring, and commercial licensing).
 
+## Security & version notes (December 2026)
+
+- **CVE-2026-77231 (CVSS 7.1, cross-tenant job streaming):** Fixed in Camunda **8.10.11** (affects multi-tenant 8.10 clusters using job streaming; 8.9 and earlier are not affected — see [DataForge summary of Notice 86](https://www.dataforge.co.nz/insights/camunda-8-s-tenant-flaw-why-8-10-11-isn-t-enough-for-nz-teams/)). For Self-Managed 8.10 installations, treat **8.10.13** or newer as the minimum baseline to cover subsequent security notices as well. This local Docker Compose lab runs single-tenant for learning purposes only.
+- **AI Agent element templates:** Camunda 8.10 (October 2026) deprecated legacy AI Agent element templates in favor of new native, provider-decoupled templates requiring manual per-element migration ([Camunda 8.10 Release Announcements](https://docs.camunda.io/docs/reference/announcements-release-notes/8100/8100-announcements/), [What's new in 8.10](https://docs.camunda.io/docs/reference/announcements-release-notes/8100/whats-new-in-810/)). Camunda 8.11 alpha (November/December 2026) further introduces document-by-reference handling (`fromAi` document parameters and `responseDocuments`, [Camunda 8.11 Release Notes](https://docs.camunda.io/docs/next/reference/announcements-release-notes/8110/8110-release-notes/)).
+
 ## Author
 
 Marián Ščípa — [marianscipa.me](https://marianscipa.me) · [LinkedIn](https://www.linkedin.com/in/marianscipa)
